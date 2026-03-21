@@ -51,13 +51,13 @@ router.post("/generate", async (req, res) => {
 
   } catch (error) {
 
-    console.error("AI generation error:", error);
+  console.error("FULL ERROR:", error);
 
-    res.status(500).json({
-      error: "Failed to generate tasks",
-    });
+  res.status(500).json({
+    error: error.message,
+  });
 
-  }
+}
 });
 
 export default router;
