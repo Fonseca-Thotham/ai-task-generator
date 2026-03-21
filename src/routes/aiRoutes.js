@@ -29,7 +29,7 @@ const router = express.Router();
  * Endpoint responsável por gerar tarefas automaticamente
  * utilizando inteligência artificial.
  */
-router.post("/generate-tasks", async (req, res) => {
+router.post("/generate", async (req, res) => {
 
   const { goal } = req.body;
 
