@@ -3,6 +3,29 @@ import { generateTasks } from "../services/openaiService.js";
 const router = express.Router();
 
 /**
+ * @swagger
+ * /api/ai/generate:
+ *   post:
+ *     summary: Generate tasks using AI
+ *     description: Generates a list of tasks based on a user goal.
+ *     tags:
+ *       - AI
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               goal:
+ *                 type: string
+ *                 example: Learn JavaScript in 30 days
+ *     responses:
+ *       200:
+ *         description: List of generated tasks
+ */
+
+/**
  * Endpoint responsável por gerar tarefas automaticamente
  * utilizando inteligência artificial.
  */

@@ -1,9 +1,24 @@
+// Carrega variáveis de ambiente
+import dotenv from "dotenv";
+dotenv.config();
+
+console.log("API KEY:", process.env.OPENAI_API_KEY);
+
 import OpenAI from "openai";
 
-// Instancia o cliente da OpenAI usando chave da variável de ambiente
+/*
+Criamos uma instância do cliente da OpenAI.
+A chave da API é carregada da variável de ambiente OPENAI_API_KEY
+definida no arquivo .env.
+
+Isso evita expor credenciais no código ou no GitHub.
+*/
+
 const openai = new OpenAI({
-   apiKey: process.env.OPENAI_API_KEY,
-  });
+  apiKey: process.env.OPENAI_API_KEY
+});
+
+export default openai;
 
 /**
  * Função responsável por gerar tarefas a partir de um objetivo
