@@ -50,14 +50,18 @@ router.post("/generate", async (req, res) => {
     });
 
   } catch (error) {
-
   console.error("FULL ERROR:", error);
 
-  res.status(500).json({
-    error: error.message,
-  });
+  const message =
+    error?.status === 429
+      ? "OpenAI quota exceeded. Please check billing and usage limits."
+      : error?.message || "Failed to generate tasks";
 
+  res.status(error?.status || 500).json({
+    error: message,
+  });
 }
+
 });
 
 export default router;
