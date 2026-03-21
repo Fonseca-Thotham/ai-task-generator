@@ -10,10 +10,12 @@ const options = {
       description: "API que usa OpenAI para gerar tarefas inteligentes"
     },
     servers: [
-      {
-        url: "http://localhost:3000"
-      }
-    ]
+    {
+    url: process.env.NODE_ENV === "production"
+      ? "https://ai-task-generator-q4vl.onrender.com"
+      : "http://localhost:3000"
+    }
+  ]
   },
 
   apis: ["./src/routes/*.js"]
