@@ -32,6 +32,13 @@ app.use("/api/ai", aiRoutes);
 // Define porta do servidor
 const PORT = process.env.PORT || 3000;
 
+app.get("/", (req, res) => {
+  res.json({
+    message: "AI Task Generator API is running successfully.",
+    docs: "/api-docs"
+  });
+});
+
 // Inicializa o servidor
 app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);
