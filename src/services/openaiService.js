@@ -32,7 +32,7 @@ export async function generateTasks(goal) {
   // Criamos um prompt estruturado para guiar o comportamento da IA
   const response = await openai.chat.completions.create({
 
-    model: "gpt-4.1-mini",
+    model: "gpt-4o-mini",
 
     messages: [
       {
