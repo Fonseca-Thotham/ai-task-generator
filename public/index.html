@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Task Generator</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <h1>🤖 AI Task Generator</h1>
+      <p class="subtitle">
+        Turn your goals into structured tasks using artificial intelligence.
+      </p>
+
+      <label for="goal">Your goal</label>
+      <textarea
+        id="goal"
+        placeholder="Example: Prepare for a job interview in programming"
+      ></textarea>
+
+      <button id="generateBtn">Generate Tasks</button>
+
+      <div id="status" class="status"></div>
+
+      <section class="result">
+        <h2>Generated Tasks</h2>
+        <pre id="output">Your generated tasks will appear here...</pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -7,6 +7,8 @@ console.log("API KEY carregada:", process.env.OPENAI_API_KEY);
 // Bibliotecas principais
 import express from "express";
 import cors from "cors";
+import path from "path";
+import { fileURLToPath } from "url";
 
 // Swagger
 import { swaggerUi, swaggerSpec } from "./docs/swagger.js";
@@ -17,11 +19,16 @@ import aiRoutes from "./routes/aiRoutes.js";
 // Cria instância do servidor Express
 const app = express();
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 // Middleware para permitir comunicação entre diferentes origens
 app.use(cors());
 
 // Middleware que permite trabalhar com JSON no body das requisições
 app.use(express.json());
+
+app.use(express.static(path.join(__dirname, "../public")));
 
 // rota da documentação da API
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
