@@ -32,7 +32,7 @@ app.use("/api/ai", aiRoutes);
 // Define porta do servidor
 const PORT = process.env.PORT || 3000;
 
-app.get("/", (req, res) => {
+app.get("/", (_, res) => {
   res.json({
     message: "AI Task Generator API is running successfully.",
     docs: "/api-docs"
