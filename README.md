@@ -1,6 +1,6 @@
 # 🤖 AI Task Generator API
 
-API REST que usa inteligência artificial (OpenAI) para transformar um objetivo informado pelo usuário em uma lista de tarefas práticas gerada pelo modelo.
+API REST que usa inteligência artificial (Google Gemini) para transformar um objetivo informado pelo usuário em uma lista de tarefas práticas gerada pelo modelo.
 
 ## 🌐 Deploy
 
@@ -12,7 +12,7 @@ Documentação interativa da API (Swagger), publicada no Render:
 
 ## ✨ Funcionalidades
 
-- Geração de tarefas a partir de um objetivo em linguagem natural, usando a API da OpenAI (modelo `gpt-4o-mini`, pacote `openai`)
+- Geração de tarefas a partir de um objetivo em linguagem natural, usando a API do Google Gemini (modelo `gemini-2.5-flash`, pacote `@google/genai`)
 - Resposta em JSON com o objetivo e a lista de tarefas gerada
 - Documentação interativa com Swagger/OpenAPI, que permite testar os endpoints pelo navegador
 - Validação da entrada e tratamento de erros com respostas padronizadas
@@ -20,9 +20,9 @@ Documentação interativa da API (Swagger), publicada no Render:
 
 ## 🛠️ Stack
 
-- **Node.js** — ambiente de execução
+- **Node.js** (≥ 22) — ambiente de execução
 - **Express** — framework da API REST
-- **OpenAI API** (pacote `openai`) — geração das tarefas
+- **Google Gemini API** (pacote `@google/genai`) — geração das tarefas
 - **Swagger/OpenAPI** (`swagger-jsdoc` + `swagger-ui-express`) — documentação
 - **dotenv** — variáveis de ambiente
 - **Render** — deploy
@@ -57,7 +57,7 @@ Content-Type: application/json
 
 ## ▶️ Como rodar localmente
 
-Pré-requisitos: Node.js instalado e uma chave da API da OpenAI.
+Pré-requisitos: Node.js 22 ou superior e uma chave gratuita da API do Google Gemini, criada em [aistudio.google.com](https://aistudio.google.com).
 
 ```bash
 git clone https://github.com/Fonseca-Thotham/ai-task-generator.git
@@ -68,7 +68,7 @@ npm install
 Crie um arquivo `.env` na raiz do projeto (use o `.env.example` como referência):
 
 ```env
-OPENAI_API_KEY=sua_chave_aqui
+GEMINI_API_KEY=sua_chave_aqui
 PORT=3000
 ```
 
