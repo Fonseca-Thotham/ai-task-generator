@@ -1,6 +1,6 @@
 # 🤖 AI Task Generator API
 
-API REST que usa inteligência artificial (Google Gemini) para transformar um objetivo informado pelo usuário em uma lista de tarefas estruturada, com título, descrição e prioridade para cada tarefa.
+API REST que usa inteligência artificial (OpenAI) para transformar um objetivo informado pelo usuário em uma lista de tarefas práticas gerada pelo modelo.
 
 ## 🌐 Deploy
 
@@ -12,8 +12,8 @@ Documentação interativa da API (Swagger), publicada no Render:
 
 ## ✨ Funcionalidades
 
-- Geração de tarefas a partir de um objetivo em linguagem natural, usando a API do Google Gemini
-- Resposta estruturada em JSON, com tarefas contendo título, descrição e prioridade
+- Geração de tarefas a partir de um objetivo em linguagem natural, usando a API da OpenAI (modelo `gpt-4o-mini`, pacote `openai`)
+- Resposta em JSON com o objetivo e a lista de tarefas gerada
 - Documentação interativa com Swagger/OpenAPI, que permite testar os endpoints pelo navegador
 - Validação da entrada e tratamento de erros com respostas padronizadas
 - Chave de API protegida por variável de ambiente (nunca versionada)
@@ -22,7 +22,7 @@ Documentação interativa da API (Swagger), publicada no Render:
 
 - **Node.js** — ambiente de execução
 - **Express** — framework da API REST
-- **Google Gemini API** (`@google/genai`) — geração das tarefas
+- **OpenAI API** (pacote `openai`) — geração das tarefas
 - **Swagger/OpenAPI** (`swagger-jsdoc` + `swagger-ui-express`) — documentação
 - **dotenv** — variáveis de ambiente
 - **Render** — deploy
@@ -32,13 +32,13 @@ Documentação interativa da API (Swagger), publicada no Render:
 | Método | Rota | Descrição |
 | --- | --- | --- |
 | `GET` | `/` | Status da API |
-| `POST` | `/generate-tasks` | Gera uma lista de tarefas a partir de um objetivo |
+| `POST` | `/api/ai/generate` | Gera uma lista de tarefas a partir de um objetivo |
 | `GET` | `/api-docs` | Documentação interativa (Swagger UI) |
 
 ### Exemplo de requisição
 
 ```http
-POST /generate-tasks
+POST /api/ai/generate
 Content-Type: application/json
 
 {
@@ -50,19 +50,14 @@ Content-Type: application/json
 
 ```json
 {
-  "tasks": [
-    {
-      "title": "Estudar os fundamentos do React",
-      "description": "Componentes, props e estado",
-      "priority": "alta"
-    }
-  ]
+  "goal": "Aprender React em 30 dias",
+  "tasks": "1. Estudar os fundamentos do React..."
 }
 ```
 
 ## ▶️ Como rodar localmente
 
-Pré-requisitos: Node.js instalado e uma chave da API do Google Gemini.
+Pré-requisitos: Node.js instalado e uma chave da API da OpenAI.
 
 ```bash
 git clone https://github.com/Fonseca-Thotham/ai-task-generator.git
@@ -73,7 +68,7 @@ npm install
 Crie um arquivo `.env` na raiz do projeto (use o `.env.example` como referência):
 
 ```env
-GEMINI_API_KEY=sua_chave_aqui
+OPENAI_API_KEY=sua_chave_aqui
 PORT=3000
 ```
 
