@@ -7,7 +7,7 @@ const options = {
     info: {
       title: "AI Task Generator API",
       version: "1.0.0",
-      description: "API que usa OpenAI para gerar tarefas inteligentes"
+      description: "API que usa Google Gemini para gerar tarefas inteligentes"
     },
     servers: [
       {
@@ -15,7 +15,6 @@ const options = {
       }
     ]
   },
-
   apis: ["./src/routes/*.js"]
 };
 
