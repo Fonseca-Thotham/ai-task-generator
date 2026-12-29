@@ -2,21 +2,20 @@
 import dotenv from "dotenv";
 dotenv.config();
 
-console.log("API KEY:", process.env.OPENAI_API_KEY);
-
 import OpenAI from "openai";
 
 /*
-Criamos uma instância do cliente da OpenAI.
-A chave da API é carregada da variável de ambiente OPENAI_API_KEY
-definida no arquivo .env.
-
+Criamos uma instância do cliente da OpenAI somente se a chave
+OPENAI_API_KEY estiver definida no arquivo .env. Assim, a ausência
+da chave não quebra a inicialização do servidor; o erro só é lançado
+quando generateTasks é chamada sem a chave configurada.
 Isso evita expor credenciais no código ou no GitHub.
 */
-
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY
-});
+const openai = process.env.OPENAI_API_KEY
+  ? new OpenAI({
+      apiKey: process.env.OPENAI_API_KEY
+    })
+  : null;
 
 export default openai;
 
@@ -29,24 +28,36 @@ export default openai;
  */
 export async function generateTasks(goal) {
 
+  if (!openai) {
+    throw new Error("OPENAI_API_KEY não configurada");
+  }
+
   // Criamos um prompt estruturado para guiar o comportamento da IA
+  const prompt = `
+Você é um assistente de produtividade.
+
+Crie uma lista de tarefas práticas para atingir o seguinte objetivo:
+"${goal}"
+
+Retorne apenas uma lista numerada de tarefas claras e objetivas.
+`;
+
+  // Chamada para a API da OpenAI usando chat completions
   const response = await openai.chat.completions.create({
-
     model: "gpt-4o-mini",
-
     messages: [
       {
         role: "system",
-        content:
-          "You are an assistant specialized in productivity and task planning.",
+        content: "Você é um assistente que cria listas de tarefas."
       },
       {
         role: "user",
-        content: `Create a structured list of tasks to accomplish the following goal: ${goal}`,
-      },
+        content: prompt
+      }
     ],
+    temperature: 0.7
   });
 
-  // Retorna o texto gerado pelo modelo
+  // Retorna apenas o texto gerado pela IA
   return response.choices[0].message.content;
 }
