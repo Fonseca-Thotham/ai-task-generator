@@ -1,5 +1,6 @@
 import express from "express";
-import { generateTasks } from "../services/openaiService.js";
+import { generateTasks } from "../services/geminiService.js";
+
 const router = express.Router();
 
 /**
@@ -7,7 +8,7 @@ const router = express.Router();
  * /api/ai/generate:
  *   post:
  *     summary: Generate tasks using AI
- *     description: Generates a list of tasks based on a user goal.
+ *     description: Generates a list of tasks based on a user goal using Google Gemini.
  *     tags:
  *       - AI
  *     requestBody:
@@ -27,41 +28,38 @@ const router = express.Router();
 
 /**
  * Endpoint responsável por gerar tarefas automaticamente
- * utilizando inteligência artificial.
+ * utilizando inteligência artificial (Google Gemini).
  */
 router.post("/generate", async (req, res) => {
-
-  const { goal } = req.body;
-
-  if (!goal) {
-    return res.status(400).json({
-      error: "Goal is required",
-    });
-  }
-
   try {
+    const { goal } = req.body;
 
-    // Chamamos o serviço responsável pela integração com IA
+    if (!goal) {
+      return res.status(400).json({
+        error: "Goal is required"
+      });
+    }
+
     const tasks = await generateTasks(goal);
 
-    res.json({
+    return res.json({
       goal,
-      tasks,
+      tasks
     });
 
   } catch (error) {
-  console.error("FULL ERROR:", error);
+    console.error(error);
 
-  const message =
-    error?.status === 429
-      ? "OpenAI quota exceeded. Please check billing and usage limits."
-      : error?.message || "Failed to generate tasks";
+    if (error?.status === 429 || error?.code === 429) {
+      return res.status(429).json({
+        error: "Limite da API de IA excedido. Tente novamente mais tarde."
+      });
+    }
 
-  res.status(error?.status || 500).json({
-    error: message,
-  });
-}
-
+    return res.status(500).json({
+      error: "Erro ao gerar tarefas"
+    });
+  }
 });
 
 export default router;
