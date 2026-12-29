@@ -2,7 +2,7 @@
 import dotenv from "dotenv";
 dotenv.config();
 
-console.log("API KEY carregada:", process.env.OPENAI_API_KEY);
+
 
 // Bibliotecas principais
 import express from "express";
