@@ -1,41 +1,27 @@
-# 🤖 AI Task Generator API
+# AI Task Generator
 
-API REST que usa inteligência artificial (Google Gemini) para transformar um objetivo informado pelo usuário em uma lista de tarefas práticas gerada pelo modelo.
+Projeto que fiz para praticar integração com API de inteligência artificial. Você escreve um objetivo — tipo "aprender React em 30 dias" ou "me preparar para uma entrevista" — e ele devolve uma lista de tarefas práticas para chegar lá, gerada pelo Google Gemini.
 
-## 🌐 Deploy
+Tem uma página simples para testar direto no navegador e também a API por trás dela, documentada com Swagger.
 
-Documentação interativa da API (Swagger), publicada no Render:
+**Testar online:** https://ai-task-generator-q4vl.onrender.com
+**Documentação da API:** https://ai-task-generator-q4vl.onrender.com/api-docs
 
-👉 **[ai-task-generator-q4vl.onrender.com/api-docs](https://ai-task-generator-q4vl.onrender.com/api-docs)**
+> O deploy está no plano gratuito do Render, então a primeira visita pode demorar um pouco enquanto o serviço acorda. É normal, só esperar.
 
-> Como o serviço usa o plano gratuito do Render, a primeira requisição pode demorar alguns segundos enquanto a instância "acorda".
+## Por que fiz esse projeto
 
-## ✨ Funcionalidades
+Eu já tinha feito um CRUD completo e queria dar o próximo passo: consumir uma API externa de verdade, com chave, limite de uso e erro para tratar. Escolhi gerar listas de tarefas porque é um caso simples de entender e fácil de testar se a resposta faz sentido.
 
-- Geração de tarefas a partir de um objetivo em linguagem natural, usando a API do Google Gemini (modelo `gemini-2.5-flash`, pacote `@google/genai`)
-- Resposta em JSON com o objetivo e a lista de tarefas gerada
-- Documentação interativa com Swagger/OpenAPI, que permite testar os endpoints pelo navegador
-- Validação da entrada e tratamento de erros com respostas padronizadas
-- Chave de API protegida por variável de ambiente (nunca versionada)
+No caminho aprendi algumas coisas na prática:
 
-## 🛠️ Stack
+- A primeira versão usava a API da OpenAI, mas a cota gratuita acabou e o projeto parou de funcionar. Migrei para o Gemini, que tem um nível gratuito mais generoso para projetos de estudo.
+- Chave de API não vai no código de jeito nenhum. Ela fica em variável de ambiente, tanto local (`.env`) quanto no Render.
+- Nem todo erro é culpa do meu código: limite de requisições (429), modelo descontinuado e chave não configurada são situações diferentes, e a API responde cada uma do seu jeito em vez de simplesmente quebrar.
 
-- **Node.js** (≥ 22) — ambiente de execução
-- **Express** — framework da API REST
-- **Google Gemini API** (pacote `@google/genai`) — geração das tarefas
-- **Swagger/OpenAPI** (`swagger-jsdoc` + `swagger-ui-express`) — documentação
-- **dotenv** — variáveis de ambiente
-- **Render** — deploy
+## Como funciona
 
-## 📡 Endpoints
-
-| Método | Rota | Descrição |
-| --- | --- | --- |
-| `GET` | `/` | Status da API |
-| `POST` | `/api/ai/generate` | Gera uma lista de tarefas a partir de um objetivo |
-| `GET` | `/api-docs` | Documentação interativa (Swagger UI) |
-
-### Exemplo de requisição
+O front é uma página HTML/CSS/JS simples que chama a rota `POST /api/ai/generate`. O back-end, em Node com Express, valida a entrada, monta o prompt e chama o modelo `gemini-3.5-flash-lite` usando o pacote `@google/genai`. A resposta volta em JSON com o objetivo e a lista gerada.
 
 ```http
 POST /api/ai/generate
@@ -46,8 +32,6 @@ Content-Type: application/json
 }
 ```
 
-### Exemplo de resposta
-
 ```json
 {
   "goal": "Aprender React em 30 dias",
@@ -55,9 +39,15 @@ Content-Type: application/json
 }
 ```
 
-## ▶️ Como rodar localmente
+Se o objetivo vier vazio, a API responde `400`. Se o limite da API de IA estourar, responde `429` com uma mensagem explicando.
 
-Pré-requisitos: Node.js 22 ou superior e uma chave gratuita da API do Google Gemini, criada em [aistudio.google.com](https://aistudio.google.com).
+## Tecnologias
+
+Node.js, Express, Google Gemini API (`@google/genai`), Swagger/OpenAPI para a documentação e dotenv para as variáveis de ambiente. Deploy no Render.
+
+## Rodando localmente
+
+Você vai precisar do Node 22 ou mais novo e de uma chave gratuita do Gemini, que dá para criar em [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
 
 ```bash
 git clone https://github.com/Fonseca-Thotham/ai-task-generator.git
@@ -65,25 +55,23 @@ cd ai-task-generator
 npm install
 ```
 
-Crie um arquivo `.env` na raiz do projeto (use o `.env.example` como referência):
+Crie um arquivo `.env` na raiz (tem um `.env.example` de referência):
 
 ```env
 GEMINI_API_KEY=sua_chave_aqui
 PORT=3000
 ```
 
-Inicie o servidor:
+Depois é só subir o servidor:
 
 ```bash
 npm start
 ```
 
-A API ficará disponível em `http://localhost:3000` e a documentação em `http://localhost:3000/api-docs`.
+A página fica em `http://localhost:3000` e a documentação em `http://localhost:3000/api-docs`.
 
-## 👤 Autor
+## Autor
 
-**Matheus Fonseca** — estudante de Ciência da Computação (Descomplica), Brasília/DF
+Matheus Fonseca, estudante de Ciência da Computação em Brasília/DF, buscando primeira oportunidade em tecnologia.
 
-- GitHub: [github.com/Fonseca-Thotham](https://github.com/Fonseca-Thotham)
-- LinkedIn: [linkedin.com/in/fonsecamatheuss](https://www.linkedin.com/in/fonsecamatheuss/)
-- E-mail: [matheusfonsecade@hotmail.com](mailto:matheusfonsecade@hotmail.com)
+[GitHub](https://github.com/Fonseca-Thotham) · [LinkedIn](https://www.linkedin.com/in/fonsecamatheuss/)
